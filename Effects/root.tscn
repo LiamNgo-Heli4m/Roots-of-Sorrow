@@ -5,10 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://1nubfxun847w" path="res://Scenes/3d_room.tscn" id="3_s7niq"]
 [ext_resource type="Shader" uid="uid://dswi7ojqcl0ua" path="res://Effects/Shaders/vignette.gdshader" id="4_pcilc"]
 [ext_resource type="Texture2D" uid="uid://c1cq5compyet2" path="res://Assets/eye.png" id="5_i2gju"]
+[ext_resource type="Texture2D" uid="uid://ciog38otll58w" path="res://Assets/dad_jumpscare_pixelized.png" id="5_lmouv"]
 [ext_resource type="Script" uid="uid://btxwopd7drgb3" path="res://Scripts/eye_jumpscare.gd" id="6_i2gju"]
 [ext_resource type="AudioStream" uid="uid://do1x68550citc" path="res://Assets/Sounds/glitched_scream.wav" id="7_i2gju"]
 [ext_resource type="Shader" uid="uid://c6olc2ea2bd6j" path="res://3d_room.gdshader" id="8_6461e"]
+[ext_resource type="AudioStream" uid="uid://ci3lp0eq6wdcu" path="res://Assets/Sounds/footsteps.wav" id="8_s7niq"]
 [ext_resource type="Texture2D" uid="uid://dfsx3q8a05gak" path="res://Assets/Cursors/gameboy_mouse_cursor.png" id="9_mtb2h"]
+[ext_resource type="AudioStream" uid="uid://dsgg7n4w1rbnf" path="res://Assets/Sounds/dad_scream.wav" id="10_il24h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4g5cr"]
 shader = ExtResource("4_pcilc")
@@ -49,13 +52,35 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="DadTimer" type="Timer" parent="." unique_id=1666284559]
+wait_time = 40.0
+autostart = true
+
 [node name="MomTimer" type="Timer" parent="." unique_id=319984408]
 wait_time = 5.0
 one_shot = true
+autostart = true
 
 [node name="SanityTimer" type="Timer" parent="." unique_id=86103437]
 wait_time = 5.0
 autostart = true
+
+[node name="Dad" type="Node2D" parent="." unique_id=1560269785]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Dad" unique_id=175580901]
+
+[node name="ColorRect" type="ColorRect" parent="Dad/CanvasLayer" unique_id=120342346]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TeethJumpscare" type="Sprite2D" parent="Dad/CanvasLayer" unique_id=347752534]
+position = Vector2(579, 319)
+texture = ExtResource("5_lmouv")
+script = ExtResource("6_i2gju")
 
 [node name="Mom" type="Node2D" parent="." unique_id=714429167]
 
@@ -67,10 +92,17 @@ scale = Vector2(2, 2)
 texture = ExtResource("5_i2gju")
 script = ExtResource("6_i2gju")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2084281381]
+[node name="Scream" type="AudioStreamPlayer2D" parent="." unique_id=2084281381]
 stream = ExtResource("7_i2gju")
 volume_db = 24.0
 pitch_scale = 1.5
+
+[node name="Footsteps" type="AudioStreamPlayer2D" parent="." unique_id=1548011722]
+stream = ExtResource("8_s7niq")
+volume_db = 24.0
+
+[node name="DadScream" type="AudioStreamPlayer2D" parent="." unique_id=633729875]
+stream = ExtResource("10_il24h")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1328624110]
 
@@ -98,5 +130,7 @@ z_index = 4096
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("9_mtb2h")
 
+[connection signal="timeout" from="DadTimer" to="." method="_on_dad_timer_timeout"]
 [connection signal="timeout" from="MomTimer" to="." method="_on_mom_timer_timeout"]
 [connection signal="timeout" from="SanityTimer" to="." method="_on_sanity_timer_timeout"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

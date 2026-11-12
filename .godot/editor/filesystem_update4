@@ -1,13 +1,7 @@
 res://Scripts/3d_room.gd
-res://Scenes/library.tscn
+res://Effects/root.tscn
 res://Effects/static.gdshader
 res://Effects/Shaders/vignette.gdshader
 res://3d_room.gdshader
-res://Scripts/banner_game.gd
-res://Effects/root.tscn
-res://Scenes/3d_room.tscn
-res://Scripts/camera_2d.gd
-res://Scripts/global.gd
 res://Scripts/root.gd
-res://Scenes/banner_game.tscn
-res://Scripts/library_game.gd
+res://Scripts/mom_minigame.gd

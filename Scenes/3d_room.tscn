@@ -340,8 +340,10 @@ texture = ExtResource("14_6e3bn")
 [node name="Control" type="Control" parent="MomMinigame/Hover" unique_id=1745242495]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -8.0
+offset_top = -8.5
+offset_right = 8.0
+offset_bottom = 8.0
 
 [node name="ProgressBar" type="ProgressBar" parent="MomMinigame" unique_id=33132904]
 offset_left = 187.0

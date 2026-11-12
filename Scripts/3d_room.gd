@@ -62,19 +62,17 @@ func _process(delta: float) -> void:
 	mouseSprite.visible = true if Global.showMouseSprite else false
 	
 	mouseMovements()
-	print(Global.eyeAmount)
 	createEye()
 	if progressBar.value == 100:
 		Global.inMomMinigame = false
 		progressBar.hide()
 		hover.hide()
-		animPlayer.play_backwards("open_gameboy")
-		await animPlayer.animation_finished
-		gameboy.hide()
+		closeGameboy()
+		progressBar.value = 40
 			
 	if progressBar.value == 0 and Global.inMomMinigame:
 		Global.inMomMinigame = false
-		root.jumpscare()
+		root.jumpscare($"../Mom/CanvasLayer/EyeJumpscare")
 			
 	if Global.inMomMinigame: 
 		window.show()
@@ -83,8 +81,10 @@ func _process(delta: float) -> void:
 		gameboy.show()
 		gameboy.position = Vector2(40, 100)
 		gameboy.scale = Vector2(10, 10)
-		camera.apply_shake()
+		self.apply_shake()
 		return;
+		
+		
 	if Global.currentScene == "room":
 		if currentRoom == "cabinet":
 			if Input.is_action_just_pressed("escape") or Input.is_action_just_pressed("scroll_banner_up"):
@@ -163,10 +163,12 @@ func startMomMinigame() -> void:
 	progressBar.value = 40
 	
 @onready var calculatedPos: Vector2
+@onready var momminigame = $MomMinigame
+@onready var isMouseIn = momminigame.mouseInArea
 
 var randomStrength = 5.0
 var shakeFade = 5.0
-var randomLimit = 1
+var randomLimit = 0.75
 
 var rng = RandomNumberGenerator.new()
 
@@ -178,12 +180,17 @@ func mouseMovements() -> void:
 	mouseSprite.position = mousePos
 	if Global.inMomMinigame:
 		mouseSprite.offset = randomOffset()
-		self.offset = randomOffset()
-		randomLimit += 0.005
+		camera.offset = randomOffset()
+		randomLimit += 0.02
 		if randf() < randomLimit / 1000:
 			randomize()
-			Input.warp_mouse(Vector2(randi_range(300, 1800), randi_range(200, 1450)))
-			randomLimit -= 1
+			var pos = Vector2(randi_range(300, 1800), randi_range(200, 1450))
+			Input.warp_mouse(pos)
+			randomLimit -= 1.75
+			
+			var motion = InputEventMouseMotion.new()
+			motion.position = pos
+			Input.parse_input_event(motion)
 			
 func apply_shake() -> void:
 	shakeStrength = randomStrength

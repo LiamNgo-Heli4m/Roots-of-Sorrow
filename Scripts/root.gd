@@ -11,11 +11,15 @@ extends Node
 @onready var roomcam: Camera2D = get_node("3d_room/Camera2D")
 
 @onready var momTimer = $MomTimer
+@onready var teethJumpscareContainer = $Dad/CanvasLayer
 @onready var eyeJumpscare = $Mom/CanvasLayer/EyeJumpscare
+@onready var teethJumpscare = $Dad/CanvasLayer/TeethJumpscare
 
 @onready var shadMaterial: ShaderMaterial
 @onready var panicMaterial: ShaderMaterial
-@onready var audio = $AudioStreamPlayer2D
+@onready var audio = $Scream
+@onready var footsteps = $Footsteps
+@onready var dadScream = $DadScream
 
 signal open
 signal close
@@ -24,6 +28,8 @@ signal startMomMinigame
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	eyeJumpscare.hide()
+	teethJumpscare.hide()
+	teethJumpscareContainer.hide()
 	panicMaterial = panicIntensityShader.material as ShaderMaterial
 	panicMaterial.set_shader_parameter("intensity", 0.1)
 	shadMaterial = vignette.material as ShaderMaterial
@@ -59,6 +65,9 @@ func _input(event: InputEvent) -> void:
 		flash()
 		self.close.emit()
 		
+	if Global.sanity <= 0:
+		jumpscare(eyeJumpscare)
+		
 func fetchCorrectRoom() -> void:
 	pass
 
@@ -70,25 +79,26 @@ func flash():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	print(Global.sanity)
+
 	if Global.sanity > 90.0:
 		Global.sanity = 90.0
 	changePanic()
 	if Global.currentScene == "room":
 		Input.set_custom_mouse_cursor(null)
 
-func jumpscare() -> void:
+func jumpscare(sprite: Sprite2D) -> void:
 	audio.play()
-	eyeJumpscare.show()
-	eyeJumpscare.apply_shake()
+	sprite.show()
+	sprite.apply_shake()
 	
 func _on_mom_timer_timeout() -> void:
-	jumpscare()
+	jumpscare(eyeJumpscare)
 	Global.inMomMinigame = true
 	startMomMinigame.emit()
 	
 	await get_tree().create_timer(1.0).timeout
 	roomScene.currentRoom = "window"
+	Global.currentScene = "room"
 	eyeJumpscare.hide()
 	audio.stop()
 	Global.sanity -= 30
@@ -102,3 +112,20 @@ func _on_sanity_timer_timeout() -> void:
 	Global.sanity -= Global.eyeAmount
 	if Global.currentScene == "gameboy":
 		Global.sanity += 2
+
+
+func _on_dad_timer_timeout() -> void:
+	var played = false
+	if not Global.inMomMinigame and not played:
+		footsteps.play()
+		played = true
+		await get_tree().create_timer(3).timeout
+		
+		if roomScene.currentRoom != "cabinet":
+			dadScream.play()
+			teethJumpscareContainer.show()
+			jumpscare(teethJumpscare)
+		
+
+func _on_game_timer_timeout() -> void: # stop everything here -> wincon
+	pass
