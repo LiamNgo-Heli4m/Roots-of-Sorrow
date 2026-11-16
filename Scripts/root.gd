@@ -91,14 +91,20 @@ func jumpscare(sprite: Sprite2D) -> void:
 	sprite.show()
 	sprite.apply_shake()
 	
-func _on_mom_timer_timeout() -> void:
+func _on_mom_timer_timeout() -> void:		
 	jumpscare(eyeJumpscare)
 	Global.inMomMinigame = true
 	startMomMinigame.emit()
+	Global.jumpscare.emit()
 	
 	await get_tree().create_timer(1.0).timeout
 	roomScene.currentRoom = "window"
+
 	Global.currentScene = "room"
+	gameboyScene.hide()
+	roomScene.show()
+	roomcam.make_current() 
+	flash()
 	eyeJumpscare.hide()
 	audio.stop()
 	Global.sanity -= 30
@@ -119,6 +125,7 @@ func _on_dad_timer_timeout() -> void:
 	if not Global.inMomMinigame and not played:
 		footsteps.play()
 		played = true
+		Global.jumpscare.emit()
 		await get_tree().create_timer(3).timeout
 		
 		if roomScene.currentRoom != "cabinet":

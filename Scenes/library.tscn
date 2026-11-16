@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dd5l4xk8hbvla" path="res://Scripts/library_minigame_interaction_area.gd" id="5_hp3p4"]
 [ext_resource type="Script" uid="uid://bgwfshmxhoyt1" path="res://Scripts/camlockx.gd" id="5_hrcop"]
 [ext_resource type="Texture2D" uid="uid://b8ggwyxig6rnl" path="res://Assets/painting.png" id="6_hp3p4"]
+[ext_resource type="Script" uid="uid://c13n4laun17f7" path="res://Scenes/library_colRect.gd" id="7_y4414"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2cia1"]
 texture = ExtResource("1_0r5b0")
@@ -324,6 +325,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+script = ExtResource("7_y4414")
 
 [connection signal="body_entered" from="RoomChangeTop" to="RoomChangeTop" method="_on_body_entered"]
 [connection signal="body_entered" from="RoomChangeBottom" to="RoomChangeBottom" method="_on_body_entered"]

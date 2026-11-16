@@ -20,6 +20,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.jumpscare.connect(hideOnJumpscare)
 	ovheadLight.energy = 0
 	for marker in markerList:
 		if marker:
@@ -38,6 +39,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not self.visible: return
+	if Global.inMomMinigame: hide()
 	if selectedArray.size() == 2:
 		var index0 = bookList.find(selectedArray[0])
 		var index1 = bookList.find(selectedArray[1])
@@ -87,6 +89,9 @@ func tweenOut() -> void:
 	lanterntween.tween_property($Lantern, "position:y", 550, 1.0)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
+		
+func hideOnJumpscare() -> void:
+	hide()
 		
 func reset() -> void:
 	Global.sanity += 10

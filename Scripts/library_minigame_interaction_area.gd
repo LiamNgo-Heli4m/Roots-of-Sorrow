@@ -24,6 +24,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not libraryGame.visible: return
 	if Input.is_action_just_pressed("escape"):
+		if Global.currentScene == "room": return
 		libraryGame.hide()
 		Global.player.canMove = true
 		close.emit()
@@ -36,6 +37,7 @@ func _process(delta: float) -> void:
 			.set_ease(Tween.EASE_OUT)
 	
 	if Input.is_action_just_pressed("interact") and isPlayerIn:
+		if Global.currentScene == "room": return
 		cMod.hide()
 		Global.player.canMove = false
 		var tween = create_tween()
