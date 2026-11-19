@@ -50,6 +50,9 @@ func _input(event: InputEvent) -> void:
 		self.open.emit()
 		await roomScene.openGameboy()
 		
+		if Global.reopen:
+			Global.reopenSignal.emit(Global.reopen)
+		
 		Global.currentScene = "gameboy"
 		shadMaterial.set_shader_parameter("alpha", 0.8)
 		gameboyScene.show()
@@ -126,7 +129,7 @@ func _on_dad_timer_timeout() -> void:
 		footsteps.play()
 		played = true
 		Global.jumpscare.emit()
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(4).timeout
 		
 		if roomScene.currentRoom != "cabinet":
 			dadScream.play()

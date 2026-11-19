@@ -18,9 +18,11 @@ extends Node2D
 
 @onready var gameboyCursor = load("res://Assets/Cursors/gameboy_mouse_cursor.png")
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.jumpscare.connect(hideOnJumpscare)
+	Global.reopenSignal.connect(reopen)
 	ovheadLight.energy = 0
 	for marker in markerList:
 		if marker:
@@ -91,7 +93,14 @@ func tweenOut() -> void:
 		.set_ease(Tween.EASE_OUT)
 		
 func hideOnJumpscare() -> void:
+	Global.reopen = "library"
 	hide()
+	
+func reopen(room: String) -> void:
+	if room == "library":
+		self.show()
+		self.tweenIn()
+		Global.reopen = null
 		
 func reset() -> void:
 	Global.sanity += 10

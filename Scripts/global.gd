@@ -16,3 +16,6 @@ var eyeAmount = 0
 
 var sanity = 90.0
 var showMouseSprite = true
+
+var reopen = null
+signal reopenSignal(minigame: String)

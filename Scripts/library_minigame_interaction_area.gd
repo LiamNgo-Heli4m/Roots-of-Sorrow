@@ -22,7 +22,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if not libraryGame.visible: return
 	if Input.is_action_just_pressed("escape"):
 		if Global.currentScene == "room": return
 		libraryGame.hide()

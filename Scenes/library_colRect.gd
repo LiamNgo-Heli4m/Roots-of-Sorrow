@@ -11,5 +11,5 @@ func _process(delta: float) -> void:
 	pass
 
 func hideOnJumpscare():
-	self.hide()
+	self.modulate.a = 0
 	
