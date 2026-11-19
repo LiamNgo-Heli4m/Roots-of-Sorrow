@@ -1,6 +1,6 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1794799398
-3d_room.gdshader::Shader::6978269691576080235::1794610519::0::1::::<><><>0<>0<><>::
+::res://::1795126879
+3d_room.gdshader::Shader::6978269691576080235::1795126007::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::6988031295847126034::1787872057::1787873054::1::::<><><>0<>0<>a65a091b273ac8ce1e2f592e71271721<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 README.md::TextFile::-1::1793230215::0::1::::<><><>0<>0<><>::
 ::res://addons/::1793230215
@@ -13,7 +13,7 @@ plugin.cfg::TextFile::-1::1793230215::0::1::::<><><>0<>0<><>::
 README.md::TextFile::-1::1793230215::0::1::::<><><>0<>0<><>::
 utils.gd::GDScript::5251015809120159908::1793230215::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://addons/previews/::1789686301
-::res://Assets/::1794442914
+::res://Assets/::1795126879
 bIte_pixelized.png::CompressedTexture2D::460157663316287998::1794266558::1794266558::1::::<><><>0<>0<>26ec10eaaff5a75f5446fea2fc1a0555<>res://.godot/imported/bIte_pixelized.png-a2461398f7b599b5d89f13b418a2515c.ctex::
 book1.png::CompressedTexture2D::1891216951559367797::1793591927::1793591448::1::::<><><>0<>0<>b1d33cf5b44b4d12693c4de35c512c50<>res://.godot/imported/book1.png-1e299018638f45cb80dafa59a3756758.ctex::
 book2.png::CompressedTexture2D::7358131537516279684::1793591927::1793591448::1::::<><><>0<>0<>5198a1900bba2a5088a83f7a0ad4431b<>res://.godot/imported/book2.png-ac3375ae297615faa13849df8eaf2c12.ctex::
@@ -99,7 +99,9 @@ Sprite-0003.png::CompressedTexture2D::618072347952279515::1793070056::1793070056
 table.png::CompressedTexture2D::5920264054580910529::1793070056::1793070056::1::::<><><>0<>0<>72a241a4aa9e01938c2e66de6555dfb6<>res://.godot/imported/table.png-ab293744e6bc311f0e82b49a090a39dc.ctex::
 trash_bin.png::CompressedTexture2D::7780583708011851866::1793070056::1793070056::1::::<><><>0<>0<>2df3e58a2d98257ff04c025999f63afb<>res://.godot/imported/trash_bin.png-c3036f5d27785055f934d2042a428a0a.ctex::
 white_thread.png::CompressedTexture2D::1144104766127092460::1793070056::1793070056::1::::<><><>0<>0<>c90e3bd650f3b96340247890cbaddc69<>res://.godot/imported/white_thread.png-ed3c9e48f194bedb2a8fe980f9f0ecd5.ctex::
-::res://Assets/Sounds/::1794266254
+::res://Assets/Sounds/::1795127001
+breathing.wav::AudioStreamWAV::5837071929704992680::1795125988::1795126284::1::::<><><>0<>0<>f322d3858268e4780db2312b1f2addc4<>res://.godot/imported/breathing.wav-591b0006f34e5046d6c77c0c804c5f20.sample::
+breathing_looped.wav::AudioStreamWAV::2994164653317189458::1795127001::1795127001::1::::<><><>0<>0<>4e4e2db8634a3070014feedfec4770bc<>res://.godot/imported/breathing_looped.wav-c68485a13e6ef351858c0d0c9cf39d27.sample::
 dad_scream.wav::AudioStreamWAV::8435469679087673963::1794266254::1794266254::1::::<><><>0<>0<>d482d30b829756056cd7a9cc8ab7414f<>res://.godot/imported/dad_scream.wav-cd124efba3de18e4570a037dc589b53a.sample::
 footsteps.wav::AudioStreamWAV::5392850687465372164::1794265398::1794265475::1::::<><><>0<>0<>2aabc1302fcd28ba5dba9014c3092e73<>res://.godot/imported/footsteps.wav-f9efa52200ae562b3f15e7ca93e5b4f9.sample::
 glitched_scream.wav::AudioStreamWAV::8197033315073238024::1794266238::1793592189::1::::<><><>0<>0<>7e2d70a5780e0952b3a41c73f7876394<>res://.godot/imported/glitched_scream.wav-eca0460623d8b612e9e1cd460ee7363c.sample::
@@ -109,14 +111,14 @@ foreground_tiles.png::CompressedTexture2D::5321715815497739482::1793070056::1793
 gameplay_tiles.png::CompressedTexture2D::4602934017544960061::1793070056::1793070056::1::::<><><>0<>0<>acbf8834d25fa2e6aa2c5c3dc6ff68ed<>res://.godot/imported/gameplay_tiles.png-d933d8fda688ccffc07eadcd3898aecc.ctex::
 kitchen_tiles.png::CompressedTexture2D::2023717550962466986::1793070056::1793070056::1::::<><><>0<>0<>5cad7a302c493b1e22cfaac70629622f<>res://.godot/imported/kitchen_tiles.png-65dd8705ff96b9be9b60a537d249cd20.ctex::
 transparent_cloud_tiles.png::CompressedTexture2D::1064606824007835596::1793070056::1793070056::1::::<><><>0<>0<>dec82b507172832d6d50e6c9641e7bc9<>res://.godot/imported/transparent_cloud_tiles.png-f657e2a3fb5b14e694265ae603ccc486.ctex::
-::res://Effects/::1794610519
-root.tscn::PackedScene::1504411683099151202::1794610519::0::1::::<><><>0<>0<><>::uid://dw4hbfnw1e8bl::::res://Scripts/root.gd<>uid://dy2etdm7ke30l::::res://Scenes/gameboy.tscn<>uid://1nubfxun847w::::res://Scenes/3d_room.tscn<>uid://dswi7ojqcl0ua::::res://Effects/Shaders/vignette.gdshader<>uid://c1cq5compyet2::::res://Assets/eye.png<>uid://ciog38otll58w::::res://Assets/dad_jumpscare_pixelized.png<>uid://btxwopd7drgb3::::res://Scripts/eye_jumpscare.gd<>uid://do1x68550citc::::res://Assets/Sounds/glitched_scream.wav<>uid://c6olc2ea2bd6j::::res://3d_room.gdshader<>uid://ci3lp0eq6wdcu::::res://Assets/Sounds/footsteps.wav<>uid://dfsx3q8a05gak::::res://Assets/Cursors/gameboy_mouse_cursor.png<>uid://dsgg7n4w1rbnf::::res://Assets/Sounds/dad_scream.wav
-static.gdshader::Shader::7101214381980618100::1794610519::0::1::::<><><>0<>0<><>::
+::res://Effects/::1795126106
+root.tscn::PackedScene::1504411683099151202::1795126106::0::1::::<><><>0<>0<><>::uid://dw4hbfnw1e8bl::::res://Scripts/root.gd<>uid://dy2etdm7ke30l::::res://Scenes/gameboy.tscn<>uid://1nubfxun847w::::res://Scenes/3d_room.tscn<>uid://dswi7ojqcl0ua::::res://Effects/Shaders/vignette.gdshader<>uid://c1cq5compyet2::::res://Assets/eye.png<>uid://ciog38otll58w::::res://Assets/dad_jumpscare_pixelized.png<>uid://btxwopd7drgb3::::res://Scripts/eye_jumpscare.gd<>uid://do1x68550citc::::res://Assets/Sounds/glitched_scream.wav<>uid://c6olc2ea2bd6j::::res://3d_room.gdshader<>uid://ci3lp0eq6wdcu::::res://Assets/Sounds/footsteps.wav<>uid://dfsx3q8a05gak::::res://Assets/Cursors/gameboy_mouse_cursor.png<>uid://dsgg7n4w1rbnf::::res://Assets/Sounds/dad_scream.wav<>uid://cpfrysqubbbam::::res://Assets/Sounds/breathing.wav
+static.gdshader::Shader::7101214381980618100::1795126007::0::1::::<><><>0<>0<><>::
 white_flasher.gd::GDScript::4538901266209711483::1793070056::0::1::::<>ColorRect<><>0<>0<><>::
-::res://Effects/Shaders/::1794610519
-vignette.gdshader::Shader::8468621178460532676::1794610519::0::1::::<><><>0<>0<><>::
-::res://Scenes/::1793921201
-3d_room.tscn::PackedScene::1852963270115518050::1793921201::0::1::::<><><>0<>0<><>::uid://dkr34bk241c76::::res://Assets/room_window.png<>uid://t1y8v5i32ydw::::res://Scripts/3d_room.gd<>uid://bys0pnrfd2you::::res://Assets/gameboy_handheld.png<>uid://d3vw2xwfl4231::::res://Scripts/camera_2d.gd<>uid://ub7oi4hqrwtj::::res://Assets/room_door.png<>uid://c8f470wldpv53::::res://Effects/static.gdshader<>uid://d2cqus61coxfu::::res://Scripts/cabinet.gd<>uid://c8xsx0decxo6g::::res://Assets/cabinet_highlight.png<>uid://b860t2d74as23::::res://Assets/cabinet_animation.png<>uid://dwh7r623k5ax3::::res://Assets/door.png<>uid://ynwxedmudfk8::::res://Assets/cabinet_bg.png<>uid://br1ytkdttcmph::::res://Assets/cabinet_block_view.png<>uid://dt4stipgjsdr4::::res://Scripts/mom_minigame.gd<>uid://bggemyl2ib0v5::::res://Assets/hover_circle.png
+::res://Effects/Shaders/::1795126007
+vignette.gdshader::Shader::8468621178460532676::1795126007::0::1::::<><><>0<>0<><>::
+::res://Scenes/::1794801157
+3d_room.tscn::PackedScene::1852963270115518050::1794800241::0::1::::<><><>0<>0<><>::uid://dkr34bk241c76::::res://Assets/room_window.png<>uid://t1y8v5i32ydw::::res://Scripts/3d_room.gd<>uid://bys0pnrfd2you::::res://Assets/gameboy_handheld.png<>uid://d3vw2xwfl4231::::res://Scripts/camera_2d.gd<>uid://ub7oi4hqrwtj::::res://Assets/room_door.png<>uid://c8f470wldpv53::::res://Effects/static.gdshader<>uid://d2cqus61coxfu::::res://Scripts/cabinet.gd<>uid://c8xsx0decxo6g::::res://Assets/cabinet_highlight.png<>uid://b860t2d74as23::::res://Assets/cabinet_animation.png<>uid://dwh7r623k5ax3::::res://Assets/door.png<>uid://ynwxedmudfk8::::res://Assets/cabinet_bg.png<>uid://br1ytkdttcmph::::res://Assets/cabinet_block_view.png<>uid://dt4stipgjsdr4::::res://Scripts/mom_minigame.gd<>uid://bggemyl2ib0v5::::res://Assets/hover_circle.png
 banner.tscn::PackedScene::6050484485883544889::1793070057::0::1::::<><><>0<>0<><>::uid://bs2rmifr0o0dg::::res://Scripts/banner_coloring.gd<>uid://bo4eoxn3tyla0::::res://Assets/Sewing/red_banner.png<>uid://6lnom4virhtt::::res://Scripts/banner.gd<>uid://dgpk4jrbuywvf::::res://Scripts/drag_button.gd
 banner_game.tscn::PackedScene::5714652227877929919::1793917429::0::1::::<><><>0<>0<><>::uid://bvtehjvbocvd4::::res://Scripts/banner_game.gd<>uid://bticf7m3iwqtv::::res://Assets/Sewing/hightlighted_sewing_box.png<>uid://cql25b6op7e3j::::res://Assets/Sewing/table.png<>uid://ds1ntdxausbg6::::res://Assets/Sewing/open_sewing_box.png<>uid://pvdevsqmgblu::::res://Assets/Sewing/blue_bucket.png<>uid://clxgu7gn3m52f::::res://Scripts/paint_buckets.gd<>uid://bhysbwcvp1xo3::::res://Assets/Sewing/scissors.png<>uid://d0pdcpe8b4tcs::::res://Assets/Sewing/red_bucket.png<>uid://d24oj7ackavh::::res://Scripts/sewing.gd<>uid://di38cu6ahftfm::::res://Assets/Sewing/trash_bin.png<>uid://cok7qlrnwxbyh::::res://Assets/Sewing/green_bucket.png<>uid://bklcnliiqh4e6::::res://Assets/Sewing/red_thread.png<>uid://csu8pu4hpcy2o::::res://Assets/Sewing/sewbox_lid_flipping.png<>uid://d0gi4bkwyyk8o::::res://Assets/Sewing/sewing_box_pad.png<>uid://dctddinc1ge30::::res://Scripts/scissors.gd<>uid://dcr621shaf6tf::::res://Scripts/thread.gd<>uid://chhl2o7l8ym6j::::res://Assets/Sewing/bucket_overlay.png<>uid://dtx7osrbnxvrj::::res://Assets/Sewing/blue_thread.png<>uid://br8mf3c11klxx::::res://Assets/Sewing/scissors_overlay.png<>uid://b4pa12l7vusiw::::res://Assets/Sewing/needle.png<>uid://qt2kkay7jp23::::res://Assets/Sewing/green_thread.png<>uid://cmfa4yyelklar::::res://Scripts/needle.gd<>uid://qkhidr2oeu81::::res://Assets/Sewing/white_thread.png<>uid://dng37jpvqwb5g::::res://Assets/Sewing/needle_overlay.png<>uid://c3qctoow2nte3::::res://Scripts/threads.gd<>uid://djtcpmgk7yx72::::res://Assets/Sewing/golden_thread.png<>uid://csg5uinmjuk6d::::res://Scenes/banner.tscn<>uid://naeyckr4yeqq::::res://Assets/Sewing/banner_rack.png
 banner_room.tscn::PackedScene::7277316753283914581::1793591927::0::1::::<><><>0<>0<><>::uid://b6txwej65yjvp::::res://Assets/Tiles/gameplay_tiles.png<>uid://cr7s80p54pkw8::::res://Scripts/banner_overlay.gd<>uid://dabb2w2lr6oyw::::res://Scripts/Room Changes/room_change_right_banner.gd<>uid://cn0oga3hkyr53::::res://Scripts/Room Changes/room_change_left_banner.gd
@@ -129,11 +131,12 @@ hall.tscn::PackedScene::5033457008253668723::1793230215::0::1::::<><><>0<>0<><>:
 hallway.tscn::PackedScene::923869072562030727::1793230215::0::1::::<><><>0<>0<><>::
 kitchen.tscn::PackedScene::1161586885547322983::1793230215::0::1::::<><><>0<>0<><>::
 left_tower.tscn::PackedScene::7206488434712139777::1793070057::0::1::::<><><>0<>0<><>::
-library.tscn::PackedScene::4309133018319748071::1793915685::0::1::::<><><>0<>0<><>::uid://b6txwej65yjvp::::res://Assets/Tiles/gameplay_tiles.png<>uid://isyn02sukeb0::::res://Scripts/Room Changes/room_change_top_library.gd<>uid://ks5yjdv4lary::::res://Scripts/Room Changes/room_change_bottom_library.gd<>uid://dd5l4xk8hbvla::::res://Scripts/library_minigame_interaction_area.gd<>uid://bgwfshmxhoyt1::::res://Scripts/camlockx.gd<>uid://b8ggwyxig6rnl::::res://Assets/painting.png
-library_game.tscn::PackedScene::4981816122297194556::1793592197::0::1::::<><><>0<>0<><>::uid://17ecjkyy07bl::::res://Assets/book1.png<>uid://bw3igifpfkgyn::::res://Scripts/library_game.gd<>uid://brq7vp36ougoe::::res://Assets/Sewing/bookshelf.png<>uid://dc3ll7g5lbrrg::::res://Assets/book2.png<>uid://btoou2e20sj00::::res://Assets/book3.png<>uid://ckpateu3t4xr6::::res://Assets/book4.png<>uid://c8h7hfrvbnj1n::::res://Scripts/book.gd<>uid://qkgyw8b16vex::::res://Assets/book_highlight.png<>uid://ryp1cgrfl0v2::::res://Assets/book5.png<>uid://d4he82k0v0aif::::res://Assets/lantern.png<>uid://bduy5u0qkugw1::::res://Scripts/lantern.gd<>uid://do2f84ih8m7b1::::res://Assets/mark1.png<>uid://dlbiugw5ej1fd::::res://Assets/mark2.png<>uid://dhien1xpouoxr::::res://Assets/mark3.png<>uid://xwwywlb3qhwh::::res://Assets/mark4.png<>uid://1ohabqvqxps7::::res://Assets/mark5.png
+library.tscn::PackedScene::4309133018319748071::1794800890::0::1::::<><><>0<>0<><>::uid://b6txwej65yjvp::::res://Assets/Tiles/gameplay_tiles.png<>uid://isyn02sukeb0::::res://Scripts/Room Changes/room_change_top_library.gd<>uid://ks5yjdv4lary::::res://Scripts/Room Changes/room_change_bottom_library.gd<>uid://dd5l4xk8hbvla::::res://Scripts/library_minigame_interaction_area.gd<>uid://bgwfshmxhoyt1::::res://Scripts/camlockx.gd<>uid://b8ggwyxig6rnl::::res://Assets/painting.png<>uid://c13n4laun17f7::::res://Scenes/library_colRect.gd
+library_colRect.gd::GDScript::6656395566701915370::1794800890::0::1::::<>ColorRect<><>0<>0<><>::
+library_game.tscn::PackedScene::4981816122297194556::1794801157::0::1::::<><><>0<>0<><>::uid://17ecjkyy07bl::::res://Assets/book1.png<>uid://bw3igifpfkgyn::::res://Scripts/library_game.gd<>uid://brq7vp36ougoe::::res://Assets/Sewing/bookshelf.png<>uid://dc3ll7g5lbrrg::::res://Assets/book2.png<>uid://btoou2e20sj00::::res://Assets/book3.png<>uid://ckpateu3t4xr6::::res://Assets/book4.png<>uid://c8h7hfrvbnj1n::::res://Scripts/book.gd<>uid://qkgyw8b16vex::::res://Assets/book_highlight.png<>uid://ryp1cgrfl0v2::::res://Assets/book5.png<>uid://d4he82k0v0aif::::res://Assets/lantern.png<>uid://bduy5u0qkugw1::::res://Scripts/lantern.gd<>uid://do2f84ih8m7b1::::res://Assets/mark1.png<>uid://dlbiugw5ej1fd::::res://Assets/mark2.png<>uid://dhien1xpouoxr::::res://Assets/mark3.png<>uid://xwwywlb3qhwh::::res://Assets/mark4.png<>uid://1ohabqvqxps7::::res://Assets/mark5.png
 right_tower.tscn::PackedScene::7320913432805199909::1793070057::0::1::::<><><>0<>0<><>::
 throne_room.tscn::PackedScene::5766353064854974395::1793070057::0::1::::<><><>0<>0<><>::
-::res://Scripts/::1794522834
+::res://Scripts/::1794801157
 3d_room.gd::GDScript::1388779139489901556::1794521128::0::1::::<>Node2D<><>0<>0<><>::
 animated_sprite_2d.gd::GDScript::6838361510816391318::1793070056::0::1::::<>AnimatedSprite2D<><>0<>0<><>::
 banner.gd::GDScript::2199377306139335325::1793070056::0::1::::<>Node2D<><>0<>0<><>::
@@ -156,14 +159,14 @@ gameboy.gd::GDScript::615176601974187757::1793070056::0::1::::<>Node2D<><>0<>0<>
 gameboy_main.gd::GDScript::4138819751743442370::1793230215::0::1::::<>Node2D<><>0<>0<><>::
 gameboy_player.gd::GDScript::2330154959494637743::1787965583::0::1::::<>AnimatedSprite2D<><>0<>0<><>::
 gb_player_movement.gd::GDScript::4472815309401890496::1793070056::0::1::::<>CharacterBody2D<><>0<>0<><>::
-global.gd::GDScript::3223282988313857922::1793917225::0::1::::<>Node<><>0<>0<><>::
+global.gd::GDScript::3223282988313857922::1794800856::0::1::::<>Node<><>0<>0<><>::
 lantern.gd::GDScript::2639786641160172958::1793070056::0::1::::<>TextureButton<><>0<>0<><>::
-library_game.gd::GDScript::3988874700148485397::1793917613::0::1::::<>Node2D<><>0<>0<><>::
+library_game.gd::GDScript::3988874700148485397::1794801157::0::1::::<>Node2D<><>0<>0<><>::
 library_minigame_interaction_area.gd::GDScript::7432480814552751458::1794522164::0::1::::<>Area2D<><>0<>0<><>::
 mom_minigame.gd::GDScript::8553844314667859851::1794522834::0::1::::<>CanvasLayer<><>0<>0<><>::
 needle.gd::GDScript::5625482465668688189::1793070056::0::1::::<>Node2D<><>0<>0<><>::
 paint_buckets.gd::GDScript::5592801044227246163::1793070056::0::1::::<>Control<><>0<>0<><>::
-root.gd::GDScript::8763710654460746865::1794522818::0::1::::<>Node<><>0<>0<><>::
+root.gd::GDScript::8763710654460746865::1794800856::0::1::::<>Node<><>0<>0<><>::
 scissors.gd::GDScript::7339050864437633329::1793070056::0::1::::<>Node2D<><>0<>0<><>::
 sewing.gd::GDScript::268091046325566145::1793070056::0::1::::<>Control<><>0<>0<><>::
 table.gd::GDScript::3911793496585952297::1793070056::0::1::::<>Sprite2D<><>0<>0<><>::

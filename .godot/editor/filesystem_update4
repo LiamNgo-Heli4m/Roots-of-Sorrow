@@ -2,10 +2,3 @@ res://Effects/root.tscn
 res://Effects/static.gdshader
 res://Effects/Shaders/vignette.gdshader
 res://3d_room.gdshader
-res://Scripts/root.gd
-res://Scripts/library_game.gd
-res://Scenes/3d_room.tscn
-res://Scenes/library.tscn
-res://Scenes/library_colRect.gd
-res://Scripts/global.gd
-res://Scenes/library_game.tscn

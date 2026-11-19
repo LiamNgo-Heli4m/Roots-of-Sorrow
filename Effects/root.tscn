@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://ci3lp0eq6wdcu" path="res://Assets/Sounds/footsteps.wav" id="8_s7niq"]
 [ext_resource type="Texture2D" uid="uid://dfsx3q8a05gak" path="res://Assets/Cursors/gameboy_mouse_cursor.png" id="9_mtb2h"]
 [ext_resource type="AudioStream" uid="uid://dsgg7n4w1rbnf" path="res://Assets/Sounds/dad_scream.wav" id="10_il24h"]
+[ext_resource type="AudioStream" uid="uid://biwnppjh8iuic" path="res://Assets/Sounds/breathing_looped.wav" id="11_il24h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4g5cr"]
 shader = ExtResource("4_pcilc")
@@ -57,8 +58,7 @@ wait_time = 40.0
 autostart = true
 
 [node name="MomTimer" type="Timer" parent="." unique_id=319984408]
-wait_time = 10.0
-one_shot = true
+wait_time = 60.0
 autostart = true
 
 [node name="SanityTimer" type="Timer" parent="." unique_id=86103437]
@@ -103,6 +103,12 @@ volume_db = 24.0
 
 [node name="DadScream" type="AudioStreamPlayer2D" parent="." unique_id=633729875]
 stream = ExtResource("10_il24h")
+
+[node name="Breathing" type="AudioStreamPlayer2D" parent="." unique_id=1360923778]
+stream = ExtResource("11_il24h")
+volume_db = -10.0
+pitch_scale = 1.1
+autoplay = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1328624110]
 
