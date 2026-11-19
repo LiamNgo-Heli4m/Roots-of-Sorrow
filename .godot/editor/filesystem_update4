@@ -9,3 +9,9 @@ res://Scenes/library_game.tscn
 res://Scripts/library_game.gd
 res://Scripts/root.gd
 res://Scripts/global.gd
+res://Scenes/3d_room.tscn
+res://Scenes/gameboy.tscn
+res://Assets/bIte_pixelized.png
+res://Assets/bite_pixelized.png
+res://Scenes/root.tscn
+res://Scripts/3d_room.gd

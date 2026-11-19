@@ -21,10 +21,10 @@ extends Node2D
 
 @onready var hover = $MomMinigame/Hover
 
-@onready var eye1 = preload("res://Assets/eye1.png")
-@onready var eye2 = preload("res://Assets/eye2.png")
-@onready var eye3 = preload("res://Assets/eye3.png")
-@onready var eye4 = preload("res://Assets/eye4.png")
+@onready var eye1 = preload("res://Assets/Horror/eye1.png")
+@onready var eye2 = preload("res://Assets/Horror/eye2.png")
+@onready var eye3 = preload("res://Assets/Horror/eye3.png")
+@onready var eye4 = preload("res://Assets/Horror/eye4.png")
 @onready var eyeNode = preload("res://Scenes/eye.tscn")
 
 var eyeArray: Array

@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://ks5yjdv4lary" path="res://Scripts/Room Changes/room_change_bottom_library.gd" id="3_hrcop"]
 [ext_resource type="Script" uid="uid://dd5l4xk8hbvla" path="res://Scripts/library_minigame_interaction_area.gd" id="5_hp3p4"]
 [ext_resource type="Script" uid="uid://bgwfshmxhoyt1" path="res://Scripts/camlockx.gd" id="5_hrcop"]
-[ext_resource type="Texture2D" uid="uid://b8ggwyxig6rnl" path="res://Assets/painting.png" id="6_hp3p4"]
-[ext_resource type="Script" uid="uid://c13n4laun17f7" path="res://Scenes/library_colRect.gd" id="7_y4414"]
+[ext_resource type="Texture2D" uid="uid://b8ggwyxig6rnl" path="res://Assets/Library/painting.png" id="6_hp3p4"]
+[ext_resource type="Script" uid="uid://c13n4laun17f7" path="res://Scripts/library_colRect.gd" id="7_y4414"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2cia1"]
 texture = ExtResource("1_0r5b0")
