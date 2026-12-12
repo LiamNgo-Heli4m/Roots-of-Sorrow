@@ -9,3 +9,4 @@ res://Scripts/eye.gd
 res://Scripts/global.gd
 res://Scripts/root.gd
 res://Scripts/ui_overlay.gd
+res://Scenes/gameboy_player.tscn

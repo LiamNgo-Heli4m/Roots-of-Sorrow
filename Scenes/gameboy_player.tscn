@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dc6apd60u1d1f" path="res://Assets/Player/player_idle.png" id="1_r12em"]
 [ext_resource type="Texture2D" uid="uid://845j461vjpf3" path="res://Assets/Player/player_jump.png" id="3_5wri8"]
 [ext_resource type="Script" uid="uid://c4os2yehfvhmk" path="res://Scripts/animated_sprite_2d.gd" id="5_5wri8"]
+[ext_resource type="Texture2D" path="res://Assets/Player/player_run.png" id="4_run"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nuq0i"]
 atlas = ExtResource("3_5wri8")
@@ -73,39 +74,36 @@ region = Rect2(96, 0, 16, 16)
 atlas = ExtResource("3_5wri8")
 region = Rect2(112, 0, 16, 16)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yy4o6"]
-load_path = "res://.godot/imported/player_run.png-81a372790e28670d22b7b780cce035a8.ctex"
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_yy4o6"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5wri8"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bnqme"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1qpso"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ww6eb"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n867m"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4o7u1"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nren6"]
-atlas = SubResource("CompressedTexture2D_yy4o6")
+atlas = ExtResource("4_run")
 region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yy4o6"]

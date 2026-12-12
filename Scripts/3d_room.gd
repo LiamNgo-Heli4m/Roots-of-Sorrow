@@ -28,7 +28,7 @@ extends Node2D
 @onready var eyeNode = preload("res://Scenes/eye.tscn")
 
 var eyeArray: Array
-var eyeSpawnRate = 0.0025
+var eyeSpawnRate = 0.001
 @onready var eyeSpawnRoot = $Window
 @onready var mouseSprite = $"../Mouse/Mouse"
 

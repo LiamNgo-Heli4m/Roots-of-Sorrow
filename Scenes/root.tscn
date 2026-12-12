@@ -14,9 +14,9 @@
 [ext_resource type="Shader" uid="uid://c6olc2ea2bd6j" path="res://Effects/Shaders/3d_room.gdshader" id="12_s4qac"]
 [ext_resource type="Texture2D" uid="uid://dfsx3q8a05gak" path="res://Assets/Cursors/gameboy_mouse_cursor.png" id="13_dw4fd"]
 [ext_resource type="Script" uid="uid://b2cvhkt5lmqn1" path="res://Scripts/ui_overlay.gd" id="14_uiov"]
-[ext_resource type="FontFile" path="res://Assets/Early GameBoy.ttf" id="15_font"]
-[ext_resource type="AudioStream" path="res://Assets/475347__fupicat__videogame-death-sound.wav" id="16_gameover"]
-[ext_resource type="AudioStream" path="res://Assets/Sounds/316797__dimbark1__ghostly-whispers.wav" id="17_whisper"]
+[ext_resource type="FontFile" uid="uid://200530wefal4" path="res://Assets/Early GameBoy.ttf" id="15_font"]
+[ext_resource type="AudioStream" uid="uid://ovvln6xl7gp" path="res://Assets/475347__fupicat__videogame-death-sound.wav" id="16_gameover"]
+[ext_resource type="AudioStream" uid="uid://ce050vwe7c6ri" path="res://Assets/Sounds/316797__dimbark1__ghostly-whispers.wav" id="17_whisper"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4g5cr"]
 shader = ExtResource("4_hv1ua")
@@ -147,7 +147,7 @@ process_mode = 3
 layer = 10
 script = ExtResource("14_uiov")
 
-[node name="HUD" type="MarginContainer" parent="UI"]
+[node name="HUD" type="MarginContainer" parent="UI" unique_id=1911527672]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 48.0
@@ -158,11 +158,11 @@ theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD" unique_id=1889701527]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TimeLabel" type="Label" parent="UI/HUD/HBoxContainer"]
+[node name="TimeLabel" type="Label" parent="UI/HUD/HBoxContainer" unique_id=1966532371]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
@@ -333,15 +333,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "TITLE SCREEN"
 
-[node name="EyeScareSfx" type="AudioStreamPlayer" parent="."]
+[node name="EyeScareSfx" type="AudioStreamPlayer" parent="." unique_id=921748164]
 stream = ExtResource("17_whisper")
 
-[node name="TurnSfx" type="AudioStreamPlayer" parent="."]
+[node name="TurnSfx" type="AudioStreamPlayer" parent="." unique_id=1416172511]
 
-[node name="GameOverSfx" type="AudioStreamPlayer" parent="."]
+[node name="GameOverSfx" type="AudioStreamPlayer" parent="." unique_id=968913103]
 stream = ExtResource("16_gameover")
 
-[node name="VictorySfx" type="AudioStreamPlayer" parent="."]
+[node name="VictorySfx" type="AudioStreamPlayer" parent="." unique_id=1300305281]
 
 [connection signal="timeout" from="DadTimer" to="." method="_on_dad_timer_timeout"]
 [connection signal="timeout" from="MomTimer" to="." method="_on_mom_timer_timeout"]
