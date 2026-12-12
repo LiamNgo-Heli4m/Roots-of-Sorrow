@@ -8,11 +8,12 @@ extends Area2D
 @onready var cMod = $"../CanvasModulate"
 
 @onready var libraryGame: Node
+var isOpen: bool = false
 
 signal open
 signal close
 
-# Called when the node enters the scene tree for the first time.
+# called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	libraryGame = preload("res://Scenes/library_game.tscn").instantiate()
 	overlay.modulate.a = 0
@@ -20,23 +21,24 @@ func _ready() -> void:
 	self.open.connect(libraryGame.tweenIn)
 	self.close.connect(libraryGame.tweenOut)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("escape"):
-		if Global.currentScene == "room": return
+		if Global.currentScene == "room" or not isOpen: return
+		isOpen = false
 		libraryGame.hide()
 		Global.player.canMove = true
 		close.emit()
 		cMod.show()
 		rect.modulate.a = 1
-		libraryGame.hide()
 		var tween = create_tween()
 		tween.tween_property(rect, "modulate:a", 0.0, 0.3)\
 			.set_trans(Tween.TRANS_CUBIC)\
 			.set_ease(Tween.EASE_OUT)
 	
 	if Input.is_action_just_pressed("interact") and isPlayerIn:
-		if Global.currentScene == "room": return
+		if Global.currentScene == "room" or isOpen: return
+		isOpen = true
 		cMod.hide()
 		Global.player.canMove = false
 		var tween = create_tween()

@@ -21,11 +21,18 @@ extends Node
 @onready var footsteps = $Footsteps
 @onready var dadScream = $DadScream
 
+@onready var uiOverlay = $UI
+
+var isSwitchingScene: bool = false
+var isGameOver: bool = false
+var isVictory: bool = false
+var dadAttacking: bool = false
+
 signal open
 signal close
 signal startMomMinigame
 
-# Called when the node enters the scene tree for the first time.
+# called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	eyeJumpscare.hide()
 	teethJumpscare.hide()
@@ -34,7 +41,6 @@ func _ready() -> void:
 	panicMaterial.set_shader_parameter("intensity", 0.1)
 	shadMaterial = vignette.material as ShaderMaterial
 	shadMaterial.set_shader_parameter("alpha", 0.6)
-	self.open.connect(roomScene.openGameboy)
 	self.close.connect(roomScene.closeGameboy)
 	Global.currentRoom = Global.rooms.hallway
 	gameboyScene.hide()
@@ -43,12 +49,18 @@ func _ready() -> void:
 	roomcam.make_current()
 	
 func _input(event: InputEvent) -> void:
-	if roomScene.currentRoom == "cabinet": return;
-	if Global.inMomMinigame: return;
+	if isGameOver or isVictory or isSwitchingScene: return
+	if roomScene.currentRoom == "cabinet" or roomScene.isTurning: return
+	if Global.inMomMinigame: return
 	
 	if Global.currentScene == "room" && event.is_action_pressed("switch_scenes"):
+		isSwitchingScene = true
 		self.open.emit()
 		await roomScene.openGameboy()
+		
+		if isGameOver or isVictory or Global.inMomMinigame:
+			isSwitchingScene = false
+			return
 		
 		if Global.reopen:
 			Global.reopenSignal.emit(Global.reopen)
@@ -59,7 +71,9 @@ func _input(event: InputEvent) -> void:
 		roomScene.hide()
 		gameboycam.make_current()
 		flash()
+		isSwitchingScene = false
 	elif Global.currentScene == "gameboy" && event.is_action_pressed("switch_scenes"):
+		isSwitchingScene = true
 		Global.currentScene = "room"
 		shadMaterial.set_shader_parameter("alpha", 0.6)
 		gameboyScene.hide()
@@ -67,9 +81,7 @@ func _input(event: InputEvent) -> void:
 		roomcam.make_current() 
 		flash()
 		self.close.emit()
-		
-	if Global.sanity <= 0:
-		jumpscare(eyeJumpscare)
+		isSwitchingScene = false
 		
 func fetchCorrectRoom() -> void:
 	pass
@@ -80,27 +92,62 @@ func flash():
 	var tween = create_tween()
 	tween.tween_property(colorRect, "modulate:a", 0.0, 1.5)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-
+	if isGameOver or isVictory: return
 	if Global.sanity > 90.0:
 		Global.sanity = 90.0
+	if Global.sanity <= 0:
+		triggerGameOver(eyeJumpscare, true, "YOU LOST YOUR SANITY")
+		return
 	changePanic()
 	if Global.currentScene == "room":
 		Input.set_custom_mouse_cursor(null)
 
-func jumpscare(sprite: Sprite2D) -> void:
-	audio.play()
+func jumpscare(sprite: Sprite2D, playDefaultAudio: bool = true) -> void:
+	if playDefaultAudio:
+		audio.play()
 	sprite.show()
 	sprite.apply_shake()
+
+func stopAllTimers() -> void:
+	$DadTimer.stop()
+	$MomTimer.stop()
+	$SanityTimer.stop()
+	$GameTimer.stop()
+
+func triggerGameOver(sprite: Sprite2D, playDefaultAudio: bool = true, reason: String = "CAUGHT") -> void:
+	if isGameOver or isVictory: return
+	isGameOver = true
+	Global.inMomMinigame = false
+	stopAllTimers()
+	Global.jumpscare.emit()
+	jumpscare(sprite, playDefaultAudio)
+	await get_tree().create_timer(1.5).timeout
+	audio.stop()
+	dadScream.stop()
+	$Breathing.stop()
+	if $GameOverSfx.stream:
+		$GameOverSfx.play()
+	uiOverlay.showGameOver(reason)
+
+func playEyeScareSfx() -> void:
+	if isGameOver or isVictory or not $EyeScareSfx.stream:
+		return
+	$EyeScareSfx.play(randf_range(0.0, 15.0))
+	await get_tree().create_timer(0.6).timeout
+	if is_instance_valid($EyeScareSfx):
+		$EyeScareSfx.stop()
 	
-func _on_mom_timer_timeout() -> void:		
+func _on_mom_timer_timeout() -> void:
+	if isGameOver or isVictory: return
 	jumpscare(eyeJumpscare)
 	Global.inMomMinigame = true
 	startMomMinigame.emit()
 	Global.jumpscare.emit()
 	
 	await get_tree().create_timer(1.0).timeout
+	if isGameOver or isVictory: return
 	roomScene.currentRoom = "window"
 
 	Global.currentScene = "room"
@@ -118,24 +165,39 @@ func changePanic() -> void:
 
 
 func _on_sanity_timer_timeout() -> void:
+	if isGameOver or isVictory: return
 	Global.sanity -= Global.eyeAmount
 	if Global.currentScene == "gameboy":
 		Global.sanity += 2
 
 
 func _on_dad_timer_timeout() -> void:
-	var played = false
-	if not Global.inMomMinigame and not played:
-		footsteps.play()
-		played = true
-		Global.jumpscare.emit()
-		await get_tree().create_timer(4).timeout
-		
-		if roomScene.currentRoom != "cabinet":
-			dadScream.play()
-			teethJumpscareContainer.show()
-			jumpscare(teethJumpscare)
+	if isGameOver or isVictory or Global.inMomMinigame or dadAttacking:
+		return
+	dadAttacking = true
+	footsteps.play()
+	Global.jumpscare.emit()
+	await get_tree().create_timer(4).timeout
+	dadAttacking = false
+	
+	if isGameOver or isVictory: return
+	if roomScene.currentRoom != "cabinet":
+		dadScream.play()
+		teethJumpscareContainer.show()
+		triggerGameOver(teethJumpscare, false, "CAUGHT BY DAD")
 		
 
-func _on_game_timer_timeout() -> void: # stop everything here -> wincon
-	pass
+func _on_game_timer_timeout() -> void:
+	if isGameOver or isVictory: return
+	isVictory = true
+	Global.inMomMinigame = false
+	stopAllTimers()
+	Global.jumpscare.emit()
+	audio.stop()
+	dadScream.stop()
+	footsteps.stop()
+	$Breathing.stop()
+	eyeJumpscare.hide()
+	teethJumpscare.hide()
+	teethJumpscareContainer.hide()
+	uiOverlay.showVictory()

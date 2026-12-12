@@ -10,9 +10,13 @@
 [ext_resource type="AudioStream" uid="uid://do1x68550citc" path="res://Assets/Sounds/glitched_scream.wav" id="8_2mc6k"]
 [ext_resource type="AudioStream" uid="uid://ci3lp0eq6wdcu" path="res://Assets/Sounds/footsteps.wav" id="9_qoxdu"]
 [ext_resource type="AudioStream" uid="uid://dsgg7n4w1rbnf" path="res://Assets/Sounds/dad_scream.wav" id="10_teq3f"]
-[ext_resource type="AudioStream" uid="uid://biwnppjh8iuic" path="res://Assets/Sounds/breathing_looped.wav" id="11_capts"]
+[ext_resource type="AudioStream" uid="uid://csjo7xqgr5amp" path="res://Assets/260186__splicesound__young-boy-frightened-breathing.wav" id="11_capts"]
 [ext_resource type="Shader" uid="uid://c6olc2ea2bd6j" path="res://Effects/Shaders/3d_room.gdshader" id="12_s4qac"]
 [ext_resource type="Texture2D" uid="uid://dfsx3q8a05gak" path="res://Assets/Cursors/gameboy_mouse_cursor.png" id="13_dw4fd"]
+[ext_resource type="Script" uid="uid://b2cvhkt5lmqn1" path="res://Scripts/ui_overlay.gd" id="14_uiov"]
+[ext_resource type="FontFile" path="res://Assets/Early GameBoy.ttf" id="15_font"]
+[ext_resource type="AudioStream" path="res://Assets/475347__fupicat__videogame-death-sound.wav" id="16_gameover"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/316797__dimbark1__ghostly-whispers.wav" id="17_whisper"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4g5cr"]
 shader = ExtResource("4_hv1ua")
@@ -24,6 +28,9 @@ shader_parameter/outer_radius = 1.0
 shader = ExtResource("12_s4qac")
 shader_parameter/intensity = 1.0
 shader_parameter/speed = 5.0
+
+[sub_resource type="Theme" id="Theme_gb"]
+default_font = ExtResource("15_font")
 
 [node name="root" type="Node" unique_id=302705000]
 script = ExtResource("1_lwnbm")
@@ -54,12 +61,11 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DadTimer" type="Timer" parent="." unique_id=1666284559]
-wait_time = 40.0
+wait_time = 50.0
 autostart = true
 
 [node name="MomTimer" type="Timer" parent="." unique_id=319984408]
-wait_time = 10.0
-one_shot = true
+wait_time = 65.0
 autostart = true
 
 [node name="SanityTimer" type="Timer" parent="." unique_id=86103437]
@@ -108,7 +114,6 @@ stream = ExtResource("10_teq3f")
 [node name="Breathing" type="AudioStreamPlayer2D" parent="." unique_id=1360923778]
 stream = ExtResource("11_capts")
 volume_db = -10.0
-pitch_scale = 1.1
 autoplay = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1328624110]
@@ -137,7 +142,215 @@ z_index = 4096
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("13_dw4fd")
 
+[node name="UI" type="CanvasLayer" parent="." unique_id=77871005]
+process_mode = 3
+layer = 10
+script = ExtResource("14_uiov")
+
+[node name="HUD" type="MarginContainer" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 48.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = SubResource("Theme_gb")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TimeLabel" type="Label" parent="UI/HUD/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "TIME: 03:00"
+
+[node name="PauseMenu" type="Control" parent="UI" unique_id=408181975]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_gb")
+
+[node name="Background" type="ColorRect" parent="UI/PauseMenu" unique_id=825631000]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/PauseMenu" unique_id=1727002660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/CenterContainer" unique_id=400375296]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="UI/PauseMenu/CenterContainer/VBoxContainer" unique_id=1925086022]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PauseMenu/CenterContainer/VBoxContainer" unique_id=945662074]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "RESUME"
+
+[node name="RestartButton" type="Button" parent="UI/PauseMenu/CenterContainer/VBoxContainer" unique_id=506325052]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "RESTART"
+
+[node name="TitleButton" type="Button" parent="UI/PauseMenu/CenterContainer/VBoxContainer" unique_id=9897262]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "TITLE SCREEN"
+
+[node name="GameOverScreen" type="Control" parent="UI" unique_id=999666205]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_gb")
+
+[node name="Background" type="ColorRect" parent="UI/GameOverScreen" unique_id=832400153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0, 0, 0.85)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/GameOverScreen" unique_id=166736892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverScreen/CenterContainer" unique_id=78150368]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="UI/GameOverScreen/CenterContainer/VBoxContainer" unique_id=1562987217]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="UI/GameOverScreen/CenterContainer/VBoxContainer" unique_id=118066154]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "YOU WERE CAUGHT"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="UI/GameOverScreen/CenterContainer/VBoxContainer" unique_id=1638137439]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "TRY AGAIN"
+
+[node name="TitleButton" type="Button" parent="UI/GameOverScreen/CenterContainer/VBoxContainer" unique_id=530717213]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "TITLE SCREEN"
+
+[node name="VictoryScreen" type="Control" parent="UI" unique_id=471734789]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_gb")
+
+[node name="Background" type="ColorRect" parent="UI/VictoryScreen" unique_id=1041988442]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.08, 0.05, 0.85)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/VictoryScreen" unique_id=563865871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/VictoryScreen/CenterContainer" unique_id=68168669]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="UI/VictoryScreen/CenterContainer/VBoxContainer" unique_id=552128541]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "YOU SURVIVED"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="UI/VictoryScreen/CenterContainer/VBoxContainer" unique_id=1730639232]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "YOU MADE IT THROUGH THE NIGHT"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="UI/VictoryScreen/CenterContainer/VBoxContainer" unique_id=183945706]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "PLAY AGAIN"
+
+[node name="TitleButton" type="Button" parent="UI/VictoryScreen/CenterContainer/VBoxContainer" unique_id=488952715]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "TITLE SCREEN"
+
+[node name="EyeScareSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_whisper")
+
+[node name="TurnSfx" type="AudioStreamPlayer" parent="."]
+
+[node name="GameOverSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_gameover")
+
+[node name="VictorySfx" type="AudioStreamPlayer" parent="."]
+
 [connection signal="timeout" from="DadTimer" to="." method="_on_dad_timer_timeout"]
 [connection signal="timeout" from="MomTimer" to="." method="_on_mom_timer_timeout"]
 [connection signal="timeout" from="SanityTimer" to="." method="_on_sanity_timer_timeout"]
 [connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="pressed" from="UI/PauseMenu/CenterContainer/VBoxContainer/ResumeButton" to="UI" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="UI/PauseMenu/CenterContainer/VBoxContainer/RestartButton" to="UI" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/PauseMenu/CenterContainer/VBoxContainer/TitleButton" to="UI" method="_on_title_button_pressed"]
+[connection signal="pressed" from="UI/GameOverScreen/CenterContainer/VBoxContainer/RetryButton" to="UI" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/GameOverScreen/CenterContainer/VBoxContainer/TitleButton" to="UI" method="_on_title_button_pressed"]
+[connection signal="pressed" from="UI/VictoryScreen/CenterContainer/VBoxContainer/PlayAgainButton" to="UI" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/VictoryScreen/CenterContainer/VBoxContainer/TitleButton" to="UI" method="_on_title_button_pressed"]

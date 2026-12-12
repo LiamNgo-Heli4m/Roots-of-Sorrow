@@ -28,11 +28,11 @@ extends Node2D
 @onready var eyeNode = preload("res://Scenes/eye.tscn")
 
 var eyeArray: Array
-var eyeSpawnRate = 0.001
+var eyeSpawnRate = 0.0025
 @onready var eyeSpawnRoot = $Window
 @onready var mouseSprite = $"../Mouse/Mouse"
 
-# Called when the node enters the scene tree for the first time.
+# called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	mouseSprite.show()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
@@ -43,9 +43,10 @@ func _ready() -> void:
 	currentRoom = "door"
 	gameboy.hide()
 	
-func createEye() -> void:
-	randomize()
-	if randf() < eyeSpawnRate:
+func createEye(delta: float) -> void:
+	if Global.inMomMinigame or root.isGameOver or root.isVictory:
+		return
+	if randf() < eyeSpawnRate * delta * 60.0:
 		Global.eyeAmount += 1
 		if randf() > 0.5:
 			eyeSpawnRoot = $Window
@@ -57,22 +58,26 @@ func createEye() -> void:
 		eye.scale = Vector2(0.125, 0.125)
 		eye.position = Vector2(randi_range(-75, 75), randi_range(-40, 40))
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	mouseSprite.visible = true if Global.showMouseSprite else false
 	
-	mouseMovements()
-	createEye()
-	if progressBar.value == 100:
+	mouseMovements(delta)
+	createEye(delta)
+	if progressBar.value == 100 and Global.inMomMinigame:
 		Global.inMomMinigame = false
 		progressBar.hide()
 		hover.hide()
-		closeGameboy()
+		gameboy.hide()
 		progressBar.value = 40
+		shakeStrength = 0.0
+		camera.offset = Vector2.ZERO
+		mouseSprite.offset = Vector2.ZERO
 			
 	if progressBar.value == 0 and Global.inMomMinigame:
-		Global.inMomMinigame = false
-		root.jumpscare($"../Mom/CanvasLayer/EyeJumpscare")
+		progressBar.hide()
+		hover.hide()
+		root.triggerGameOver($"../Mom/CanvasLayer/EyeJumpscare")
 			
 	if Global.inMomMinigame: 
 		window.show()
@@ -94,7 +99,7 @@ func _process(delta: float) -> void:
 				await get_tree().create_timer(0.25).timeout
 				currentRoom = "door"
 				
-		else:
+		elif not isTurning:
 			if Input.is_action_just_pressed("move_left"):
 				turnAnim.play("change_room")
 				turn(true)
@@ -132,6 +137,7 @@ func closeGameboy() -> bool:
 	return true
 	
 func turn(isLeft: bool) -> void:
+	if isTurning: return
 	isTurning = true
 	if isLeft:
 		var tweenstart = create_tween()
@@ -161,40 +167,44 @@ func turn(isLeft: bool) -> void:
 	
 func startMomMinigame() -> void:
 	progressBar.value = 40
+	randomLimit = 0.4
 	
 @onready var calculatedPos: Vector2
 @onready var momminigame = $MomMinigame
 @onready var isMouseIn = momminigame.mouseInArea
 
-var randomStrength = 5.0
+var randomStrength = 3.0
 var shakeFade = 5.0
-var randomLimit = 0.75
+var randomLimit = 0.4
 
 var rng = RandomNumberGenerator.new()
 
 var shakeStrength = 0.0
 var mousePos: Vector2
 	
-func mouseMovements() -> void:
+func mouseMovements(delta: float) -> void:
 	mousePos = get_viewport().get_mouse_position()
 	mouseSprite.position = mousePos
 	if Global.inMomMinigame:
 		mouseSprite.offset = randomOffset()
 		camera.offset = randomOffset()
-		randomLimit += 0.02
-		if randf() < randomLimit / 1000:
-			randomize()
-			var pos = Vector2(randi_range(300, 1800), randi_range(200, 1450))
+		randomLimit += 0.008 * delta * 60.0
+		if randf() < (randomLimit / 2500.0) * delta * 60.0:
+			var pos = Vector2(randi_range(400, 1500), randi_range(250, 1100))
 			Input.warp_mouse(pos)
-			randomLimit -= 1.75
+			randomLimit = max(randomLimit - 1.0, 0.2)
 			
 			var motion = InputEventMouseMotion.new()
 			motion.position = pos
 			Input.parse_input_event(motion)
+	elif shakeStrength > 0:
+		shakeStrength = 0.0
+		randomLimit = 0.4
+		mouseSprite.offset = Vector2.ZERO
+		camera.offset = Vector2.ZERO
 			
 func apply_shake() -> void:
 	shakeStrength = randomStrength
 
 func randomOffset() -> Vector2:
 	return Vector2(rng.randf_range(-shakeStrength, shakeStrength), rng.randf_range(-shakeStrength, shakeStrength))
-	

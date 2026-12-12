@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Roots of Sorrow"
-run/main_scene="uid://vo0o8mi3rxyo"
+run/main_scene="res://Scenes/title_screen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

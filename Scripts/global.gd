@@ -19,3 +19,15 @@ var showMouseSprite = true
 
 var reopen = null
 signal reopenSignal(minigame: String)
+
+func resetState() -> void:
+	currentScene = "room"
+	currentRoom = rooms.hallway
+	player = null
+	playerInCamlockXArea = false
+	playerInCamlockYArea = false
+	inMomMinigame = false
+	eyeAmount = 0
+	sanity = 90.0
+	showMouseSprite = true
+	reopen = null

@@ -9,16 +9,18 @@ extends Control
 @onready var threads = $Threads
 var isFlipped: bool
 
-# Called when the node enters the scene tree for the first time.
+# called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sewboxLidOpen.hide()
 	animatedSewboxLid.stop()
 	animatedSewboxLid.frame = 0
 	hoverSprite.modulate.a = 0
 	scissors.visible = false
+	needle.visible = false
+	threads.visible = false
 	isFlipped = false
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if isFlipped:
 		sewboxLid.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,4 +71,3 @@ func onSewBoxOpenPressed() -> void:
 	scissors.hide()
 	needle.hide()
 	threads.hide()
-	

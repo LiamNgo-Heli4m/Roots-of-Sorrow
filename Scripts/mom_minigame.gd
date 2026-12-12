@@ -13,14 +13,15 @@ func _ready() -> void:
 	hover.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:	
+func _process(delta: float) -> void:
 	if Global.inMomMinigame:
-		progressbarValueChangeAmount += 0.0001
+		var step = progressbarValueChangeAmount * delta * 60.0
+		progressbarValueChangeAmount += 0.0001 * delta * 60.0
 		progressbar.show()
 		hover.show()
-		progressbar.value -= progressbarValueChangeAmount
+		progressbar.value -= step
 		if mouseInArea:
-			progressbar.value += progressbarValueChangeAmount * 2
+			progressbar.value += step * 2.0
 
 func _on_control_mouse_entered() -> void:
 	mouseInArea = true

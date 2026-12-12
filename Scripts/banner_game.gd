@@ -35,7 +35,7 @@ func _ready() -> void:
 	playOpeningAnim(isPainting)
 	
 func _process(delta: float) -> void:
-	isPainting = bannerGame.totalCellsPainted < 5760
+	isPainting = bannerGame.totalCellsPainted < bannerGame.targetPaintCells
 	checkMouse(targetPos)
 	determineCursor()
 	determineColor()
@@ -76,7 +76,7 @@ func determineColor() -> void:
 			threadColors.GREEN:
 				bannerGame.activeColor = Color(0, 0.75, 0)
 			threadColors.GOLD:
-				bannerGame.activeColor = Color(255, 215, 0)
+				bannerGame.activeColor = Color8(255, 215, 0)
 			threadColors.WHITE:
 				bannerGame.activeColor = Color(1, 1, 1)
 	

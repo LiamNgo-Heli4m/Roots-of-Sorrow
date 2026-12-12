@@ -11,14 +11,15 @@ func _ready() -> void:
 	self.pivot_offset = self.size / 2
 	highlight.modulate.a = 0
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+var isLit: bool = false
+
+# called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if self.position.distance_squared_to(light.position) < 100000:
+	var shouldBeLit = self.position.distance_squared_to(light.position) < 100000
+	if shouldBeLit != isLit:
+		isLit = shouldBeLit
 		var tween = create_tween()
-		tween.tween_property(blocker, "modulate:a", 0, 0.1)
-	else:
-		var tween = create_tween()
-		tween.tween_property(blocker, "modulate:a", 0.2, 0.1)
+		tween.tween_property(blocker, "modulate:a", 0.0 if isLit else 0.2, 0.1)
 
 
 func _on_mouse_entered() -> void:
@@ -40,6 +41,9 @@ func _on_button_down() -> void:
 		tweenUp()
 		root.selectedArray.append(self)
 		selected = true
+
+func _on_button_up() -> void:
+	pass
 
 func tweenDown() -> void:
 	var tween = create_tween()

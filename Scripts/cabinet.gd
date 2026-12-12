@@ -29,6 +29,9 @@ func _on_mouse_exited() -> void:
 
 
 func _on_pressed() -> void:
+	if Global.currentScene != "room" or root.isTurning or Global.inMomMinigame or root.currentRoom == "cabinet":
+		return
+	
 	switchToCabinetAnimPlayer.play("change_room")
 	highlight.hide()
 	anim.play("default")

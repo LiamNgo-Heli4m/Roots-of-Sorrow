@@ -18,8 +18,10 @@ extends Node2D
 
 @onready var gameboyCursor = load("res://Assets/Cursors/gameboy_mouse_cursor.png")
 
+var isResetting: bool = false
 
-# Called when the node enters the scene tree for the first time.
+
+# called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.jumpscare.connect(hideOnJumpscare)
 	Global.reopenSignal.connect(reopen)
@@ -38,7 +40,7 @@ func _ready() -> void:
 		book.position = posList[i]
 	reset()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not self.visible: return
 	if Global.inMomMinigame: hide()
@@ -64,13 +66,14 @@ func _process(delta: float) -> void:
 		selectedArray[1].tweenDown()
 		selectedArray.clear()
 		
-	if bookList == orderedBookList:
+	if bookList == orderedBookList and not isResetting:
+		isResetting = true
 		var tween1 = create_tween()
 		tween1.tween_property(ovheadLight, "energy", 1.0, 0.3)
 		tween1.tween_property(ovheadLight, "energy", 0.0, 0.3)
 		await tween1.finished
 		reset()
-		print(bookList)
+		isResetting = false
 		
 func tweenIn() -> void:
 	Global.showMouseSprite = false
@@ -93,7 +96,8 @@ func tweenOut() -> void:
 		.set_ease(Tween.EASE_OUT)
 		
 func hideOnJumpscare() -> void:
-	Global.reopen = "library"
+	if self.visible:
+		Global.reopen = "library"
 	hide()
 	
 func reopen(room: String) -> void:
