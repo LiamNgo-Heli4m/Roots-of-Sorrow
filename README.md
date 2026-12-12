@@ -1,6 +1,10 @@
 # **Roots of Sorrow** is now complete! 
 You can play the game on https://heli4m.itch.io/roots-of-sorrow.
 
+<img width="1728" height="1117" alt="A View of the Game" src="https://github.com/user-attachments/assets/221c0b46-e94f-42fb-9abd-9b49e2942029" />
+<img width="1728" height="1117" alt="Gameplay within Gameboy" src="https://github.com/user-attachments/assets/b1e691e1-539c-4250-ab01-dd3b8b61f8bb" />
+
+
 ## ABOUT THE GAMEPLAY
 
 ### Controls
@@ -22,3 +26,4 @@ By the time that I am writing this, I am aware that the game has a few bugs, and
 
 Because of this, I probably won't create any more games, nor participate in game jams for a while, so no more games will be coming out of my commits!
 
+Special thanks to my friends for providing me support as I made the game!
